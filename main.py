@@ -1,52 +1,158 @@
+"""
+Rule-Based AI Chatbot
+----------------------
+A simple terminal chatbot that uses if-elif-else statements
+to understand user input and reply with predefined responses.
+ 
+This project does NOT use any external libraries, APIs, or
+machine learning. It only uses Python's standard library.
+"""
 
-print("---------------------------------------------------")
-print("      Welcome to SmartBot - Your Rule Based Chatbot ")
-print("---------------------------------------------------")
+
+def show_welcome_message():
+    """Display a welcome message when the chatbot starts."""
+    print("=" * 55)
+    print("        WELCOME TO RULE-BASED AI CHATBOT")
+    print("=" * 55)
+    print("Hi! I am a simple chatbot built using Python.")
+    print("Type 'bye', 'exit' or 'quit' to end the conversation.")
+    print("=" * 55)
+    print()
 
 
-user_name = input("Before we start, what is your name? ")
-user_name = user_name.strip()
-print("Nice to meet you, " + user_name + "! You can start chatting with me.")
-print("(Type 'bye', 'exit' or 'quit' anytime to end the chat)\n")
+def show_goodbye_message():
+    """Display a goodbye message before the program exits."""
+    print()
+    print("=" * 55)
+    print("Chatbot: Goodbye! Thank you for chatting with me.")
+    print("Have a wonderful day ahead!")
+    print("=" * 55)
 
-chat_running = True
 
-while chat_running:
-    user_input = input(user_name + ": ")
-    user_input = user_input.lower()
-    user_input = user_input.strip()
+def get_bot_response(user_input):
+    """
+    Analyze the user's input and return an appropriate response.
+    Uses only if-elif-else statements for decision making,
+    as required for a rule-based chatbot.
+    """
 
-    if user_input == "hello" or user_input == "hi" or user_input == "hey":
-        print("Bot: Hello there! How can I help you today?")
+    user_input = user_input.lower().strip()
 
-    elif user_input == "how are you":
-        print("Bot: I am just a program, but I am doing great! Thanks for asking.")
+    if "good morning" in user_input:
+        response = "Good morning! Hope you have a great start to your day."
 
-    elif user_input == "what is your name":
-        print("Bot: I am SmartBot, your rule-based chatbot.")
+    elif "good afternoon" in user_input:
+        response = "Good afternoon! Hope your day is going well."
 
-    elif user_input == "who made you":
-        print("Bot: I was created by " + user_name + " as part of the DeCodeLabs internship task.")
+    elif "good evening" in user_input:
+        response = "Good evening! How was your day?"
 
-    elif user_input == "what can you do":
-        print("Bot: I can chat with you about simple topics like Python, AI, and answer basic questions.")
+    elif user_input == "hi" or user_input == "hii" or user_input == "hey":
+        response = "Hello there! How can I help you today?"
 
-    elif user_input == "what is python":
-        print("Bot: Python is a beginner-friendly, high-level programming language used for web development, AI, data science, and more.")
+    elif "hello" in user_input:
+        response = "Hi! Nice to hear from you."
 
-    elif user_input == "what is ai":
-        print("Bot: AI stands for Artificial Intelligence. It means making machines smart enough to think and act like humans.")
+    elif "how are you" in user_input:
+        response = "I am just a program, so I don't have feelings, but I am working fine! How about you?"
 
-    elif user_input == "thank you" or user_input == "thanks":
-        print("Bot: You're welcome! Happy to help.")
+    elif "what is your name" in user_input or "your name" in user_input:
+        response = "I am a Rule-Based Chatbot created for an AI internship project."
 
-    elif user_input == "bye" or user_input == "exit" or user_input == "quit":
-        print("Bot: Goodbye, " + user_name + "! It was nice chatting with you.")
-        chat_running = False
+    elif "who created you" in user_input or "who made you" in user_input:
+        response = "I was created by a student as part of an Artificial Intelligence internship project."
+
+    elif "what can you do" in user_input:
+        response = "I can chat with you, answer simple questions, and respond based on predefined rules."
+
+    elif "are you a robot" in user_input or "are you human" in user_input:
+        response = "I am a computer program, not a human. I follow rules to chat with you."
+
+    elif "how old are you" in user_input:
+        response = "I don't have an age. I was just written in Python recently!"
+
+    elif "where are you from" in user_input:
+        response = "I exist inside your computer, running as a Python program."
+
+    elif user_input == "help":
+        response = "You can ask me things like 'what is your name', 'how are you', or just say 'hi'."
+
+    elif "how do you work" in user_input:
+        response = "I check your message against a list of known patterns using if-elif-else statements."
+
+    elif "what is python" in user_input:
+        response = "Python is a popular, easy-to-read programming language used for many applications."
+
+    elif "what is ai" in user_input or "what is artificial intelligence" in user_input:
+        response = "Artificial Intelligence is the field of making computers perform tasks that normally need human intelligence."
+
+    elif "tell me a joke" in user_input or "joke" in user_input:
+        response = "Why do programmers prefer dark mode? Because light attracts bugs!"
+
+    elif "i am fine" in user_input or "i'm fine" in user_input:
+        response = "That's great to hear! Let me know if you need anything."
+
+    elif "i am good" in user_input or "i'm good" in user_input:
+        response = "Glad to hear that! How can I assist you further?"
+
+    elif "i am sad" in user_input or "i am not well" in user_input:
+        response = "I'm sorry to hear that. I hope things get better for you soon."
+
+    elif "what is your job" in user_input or "your purpose" in user_input:
+        response = "My purpose is to demonstrate how a rule-based chatbot works using simple logic."
+
+    
+    elif "thank you" in user_input or "thanks" in user_input:
+        response = "You're welcome! Happy to help."
+
+    elif "sorry" in user_input:
+        response = "No problem at all, don't worry about it."
+
+    elif "nice to meet you" in user_input:
+        response = "Nice to meet you too!"
+
+    elif "what time is it" in user_input or "what is the time" in user_input:
+        response = "I don't have access to real-time data, so I can't tell you the current time."
+
+    elif "what day is it" in user_input:
+        response = "I don't have access to a calendar, so I can't tell you the current day."
+
+    elif "who is the president" in user_input:
+        response = "I don't have access to real-time information, so I can't answer that."
+
+    elif "can you help me" in user_input:
+        response = "Of course! Tell me what you need help with, and I will try my best."
+
+    
+    elif user_input in ("bye", "exit", "quit", "goodbye", "see you"):
+        response = "EXIT"
+
 
     else:
-        print("Bot: Sorry, I did not understand that. Could you try asking something else?")
+        response = "I'm sorry, I don't understand that. Try asking something else."
 
-print("---------------------------------------------------")
-print("                Chat session ended.                 ")
-print("---------------------------------------------------")
+    return response
+
+
+def run_chatbot():
+    """Main function that runs the chatbot in a continuous loop."""
+    show_welcome_message()
+
+    while True:
+        user_input = input("You: ")
+
+        
+        if user_input.strip() == "":
+            print("Chatbot: Please type something so I can respond.")
+            continue
+
+        bot_reply = get_bot_response(user_input)
+
+        if bot_reply == "EXIT":
+            show_goodbye_message()
+            break
+        else:
+            print("Chatbot:", bot_reply)
+
+if __name__ == "__main__":
+    run_chatbot()
